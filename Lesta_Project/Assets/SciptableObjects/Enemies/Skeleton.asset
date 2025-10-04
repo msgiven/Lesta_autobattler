@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0f7f92c549ae5459b9df0f79ba4c8e, type: 3}
   m_Name: Skeleton
   m_EditorClassIdentifier: 
-  enName: 
+  enName: Skeleton
+  rusName: "\u0421\u043A\u0435\u043B\u0435\u0442"
   animator: {fileID: 22100000, guid: 235189815395ed64bb7878a861731575, type: 2}
   health: 10
   weaponDamage: 2
@@ -20,3 +21,8 @@ MonoBehaviour:
   agility: 2
   stamina: 1
   weapon: {fileID: 11400000, guid: 9cda7ce7e90d58849bf52e1f27308d44, type: 2}
+  feature: "\u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0432\u0434\u0432\u043E\u0435
+    \u0431\u043E\u043B\u044C\u0448\u0435 \u0443\u0440\u043E\u043D\u0430, \u0435\u0441\u043B\u0438
+    \u0435\u0433\u043E \u0431\u044C\u044E\u0442 \u0434\u0440\u043E\u0431\u044F\u0449\u0438\u043C
+    \u043E\u0440\u0443\u0436\u0438\u0435\u043C"
+  sprite: {fileID: -7008412969330441016, guid: 78b28fbf143072b44bdd7a02d9dd1671, type: 3}

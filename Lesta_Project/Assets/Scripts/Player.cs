@@ -6,20 +6,12 @@ using static UnityEngine.CullingGroup;
 
 public class Player : Entity
 {
-    public Animator animator { get; private set; }
     public PlayerInputSet input {  get; private set; }
 
     private CharacterSO playerSO;
-    public WeaponSO weaponSO { get; private set; }
 
-    public Dictionary<string, ClassProgress> classProgress {  get; private set; }
+    public Dictionary<string, ClassProgress> classProgress {  get; set; }
     public IClassFeature currentFeature {  get; private set; }
-
-    public int agility { get; private set; }
-    public int damage { get; private set; }
-    public int stamina { get; private set; }
-
-    public int weaponDamage { get; private set; }
     public int defense { get; private set; }
 
     private int fullDamage;
@@ -35,6 +27,7 @@ public class Player : Entity
     public PlayerIdleState idleState { get; private set; }
     public PlayerFightState fightState { get; private set; } 
     public PlayerHurtState hurtState {  get; private set; } 
+    public PlayerDieState dieState { get; private set; }
     public static Player Instance { get; private set; }
 
     public event EventHandler OnStatsChanged;
@@ -44,16 +37,9 @@ public class Player : Entity
         base.Awake();
 
         Instance = this;
-        DontDestroyOnLoad(Instance);
 
         playerSO = ButtonManager.selectedCharacterSO;
-        initialHealth = health = playerSO.health;
-        weaponSO = playerSO.weapon;
-        initialWeaponDamage = weaponDamage = weaponSO.damage;
-        initialAgility = agility = UnityEngine.Random.Range(1, 4);
-        initialDamage = damage = UnityEngine.Random.Range(1, 4);
-        initialStamina = stamina = UnityEngine.Random.Range(1, 4);
-
+        GeneratePlayer();
 
         classProgress = new Dictionary<string, ClassProgress>();
         input = new PlayerInputSet();
@@ -66,7 +52,18 @@ public class Player : Entity
         idleState = new PlayerIdleState(this, stateMachine, "IsIdle");
         fightState = new PlayerFightState(this, stateMachine, "IsAttacking");
         hurtState = new PlayerHurtState(this, stateMachine, "IsHurting");
+        dieState = new PlayerDieState(this, stateMachine, "IsDying");
 
+    }
+
+    private void GeneratePlayer()
+    {
+        initialHealth = health = playerSO.health;
+        weaponSO = playerSO.weapon;
+        initialWeaponDamage = weaponDamage = weaponSO.damage;
+        initialAgility = agility = UnityEngine.Random.Range(1, 4);
+        initialDamage = damage = UnityEngine.Random.Range(1, 4);
+        initialStamina = stamina = UnityEngine.Random.Range(1, 4);
     }
 
     private void OnEnable()
@@ -84,6 +81,7 @@ public class Player : Entity
     public void SetNewCharacter(CharacterSO newChacterSO, AnimatorOverrideController newAnimator, IClassFeature newFeature)
     {
         playerSO = newChacterSO;
+        initialHealth = health = playerSO.health;
         animator.runtimeAnimatorController = newAnimator;
         SetFeature(newFeature);
 
@@ -100,9 +98,7 @@ public class Player : Entity
     }
     private void Start()
     {
-
         moveAmount = 0;
-
         stateMachine.Initialize(idleState);
     }
 
@@ -113,7 +109,7 @@ public class Player : Entity
 
     public void GetDamage(int damage)
     {
-        health -= damage;
+        health = Math.Max(health - (damage - defense), 0);
         OnStatsChanged(this, EventArgs.Empty);
     }
 
@@ -123,34 +119,33 @@ public class Player : Entity
         OnStatsChanged(this, EventArgs.Empty);
     }
 
-    public void IncreasDamage(int deltaDamage)
+    public void ChangeDamage(int deltaDamage)
     {
         damage = initialDamage;
         damage += deltaDamage;
         OnStatsChanged?.Invoke(this, EventArgs.Empty);
     }
-    public void IncreaseWeaponDamage(int deltaWeaponDamage)
+    public void ChangeWeaponDamage(int deltaWeaponDamage)
     {
         weaponDamage = initialWeaponDamage; 
         weaponDamage += deltaWeaponDamage;
         OnStatsChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void IncreaseAgility(int deltaAgility)
+    public void ChangeAgility(int deltaAgility)
     {
         agility = initialAgility;
         agility += deltaAgility;
         OnStatsChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void IncreasDefense(int deltaDefense)
+    public void ChangeDefense(int deltaDefense)
     {
         defense = initialDefense;
         defense += deltaDefense;
-        OnStatsChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void IncreasStamina(int deltaStamina) { 
+    public void ChangeStamina(int deltaStamina) { 
         stamina = initialStamina;
         stamina += deltaStamina;
         OnStatsChanged?.Invoke(this, EventArgs.Empty);
@@ -165,7 +160,7 @@ public class Player : Entity
 
     public void IncreaseLevel()
     {
-        classProgress[currentFeature.ClassName].level += 1;
+        classProgress[currentFeature.ClassName].level = Math.Min(classProgress[currentFeature.ClassName].level+ 1, 3);
         OnStatsChanged?.Invoke(this, EventArgs.Empty);
     }
 }

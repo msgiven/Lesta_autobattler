@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a55242031715f479820789315b1721, type: 3}
   m_Name: Dagger
   m_EditorClassIdentifier: 
+  weaponName: "\u041A\u0438\u043D\u0436\u0430\u043B"
   damage: 2
   type: Pierce
+  rusType: "\u043A\u043E\u043B\u044E\u0449\u0438\u0439"
   sprite: {fileID: 1746319011039155475, guid: bf95619eccdc5d54bb300620c5a5d8ca, type: 3}

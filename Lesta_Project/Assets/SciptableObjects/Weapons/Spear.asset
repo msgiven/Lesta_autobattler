@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a55242031715f479820789315b1721, type: 3}
   m_Name: Spear
   m_EditorClassIdentifier: 
+  weaponName: "\u041A\u043E\u043F\u044C\u0435"
   damage: 3
   type: Pierce
+  rusType: "\u043A\u043E\u043B\u044E\u0449\u0438\u0439"
   sprite: {fileID: 6126917896593302312, guid: 4144f7b768c3dd64cb49f1f5cdb7a9a4, type: 3}

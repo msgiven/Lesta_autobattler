@@ -10,14 +10,14 @@ public class BanditFeature : IClassFeature
             case 1:
                 if (player.agility > enemy.agility)
                 {
-                    player.IncreasDamage(1);
+                    player.ChangeDamage(1);
                 }
                 break;
             case 2:
-                player.IncreaseAgility(1);
+                player.ChangeAgility(1);
                 break;
             case 3:
-                player.IncreasDamage(player.moveAmount -1);
+                player.ChangeDamage(GameManager.Instance.playerMovementAmount -1);
                 break;
         }
     }

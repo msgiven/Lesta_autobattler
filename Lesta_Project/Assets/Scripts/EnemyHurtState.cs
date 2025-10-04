@@ -10,7 +10,7 @@ public class EnemyHurtState : EnemyState
     public override void Enter()
     {
         base.Enter();
-        timer = 0.1f;
+        timer = 0.2f;
     }
 
     public override void Exit()

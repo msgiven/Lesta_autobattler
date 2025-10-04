@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerFightState : PlayerState
 {
+    private float timer;
     public PlayerFightState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
     }
@@ -10,6 +11,7 @@ public class PlayerFightState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        timer = 0.7f;
     }
 
     public override void Exit()
@@ -20,6 +22,10 @@ public class PlayerFightState : PlayerState
     public override void Update()
     {
         base.Update();
-        stateMachine.ChangeState(player.idleState);
+        timer -= Time.deltaTime;
+        if (timer < 0)
+        {
+            stateMachine.ChangeState(player.idleState);
+        }
     }
 }

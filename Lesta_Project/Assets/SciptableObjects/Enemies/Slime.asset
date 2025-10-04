@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0f7f92c549ae5459b9df0f79ba4c8e, type: 3}
   m_Name: Slime
   m_EditorClassIdentifier: 
-  enName: 
+  enName: Slime
+  rusName: "\u0421\u043B\u0430\u0439\u043C"
   animator: {fileID: 22100000, guid: 2754163e030f4e442b05bd64dd354c8d, type: 2}
   health: 8
   weaponDamage: 1
@@ -20,3 +21,6 @@ MonoBehaviour:
   agility: 1
   stamina: 2
   weapon: {fileID: 11400000, guid: f43f211710ecf324aa46c42a9cf88453, type: 2}
+  feature: "\u0440\u0443\u0431\u044F\u0449\u0435\u0435 \u043E\u0440\u0443\u0436\u0438\u0435
+    \u043D\u0435 \u043D\u0430\u043D\u043E\u0441\u0438\u0442 \u0435\u043C\u0443 \u0443\u0440\u043E\u043D\u0430"
+  sprite: {fileID: 9079350275363115847, guid: 0e6298fb5a3acc243a27da7be897f211, type: 3}

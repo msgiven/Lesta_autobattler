@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a55242031715f479820789315b1721, type: 3}
   m_Name: LegendSword
   m_EditorClassIdentifier: 
+  weaponName: "\u041B\u0435\u0433\u0435\u043D\u0434\u0430\u0440\u043D\u044B\u0439
+    \u043C\u0435\u0447"
   damage: 5
   type: Chop
+  rusType: "\u0440\u0443\u0431\u044F\u0449\u0438\u0439"
   sprite: {fileID: 5032174242297145970, guid: ccd71629a2e8e634b9566cf94a43e333, type: 3}

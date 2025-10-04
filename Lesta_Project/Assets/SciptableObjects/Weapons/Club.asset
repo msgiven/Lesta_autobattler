@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a55242031715f479820789315b1721, type: 3}
   m_Name: Club
   m_EditorClassIdentifier: 
+  weaponName: "\u0414\u0443\u0431\u0438\u043D\u0430"
   damage: 3
   type: Crush
+  rusType: "\u0434\u0440\u043E\u0431\u044F\u0449\u0438\u0439"
   sprite: {fileID: 8046758240713750117, guid: 62c721e3f3172f248b775168064d274a, type: 3}

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a55242031715f479820789315b1721, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: 
+  weaponName: "\u041C\u0435\u0447"
   damage: 3
   type: Chop
+  rusType: "\u0440\u0443\u0431\u044F\u0449\u0438\u0439"
   sprite: {fileID: -6728108932365764898, guid: 2a65d1528b83ae84582f82ff70706adc, type: 3}

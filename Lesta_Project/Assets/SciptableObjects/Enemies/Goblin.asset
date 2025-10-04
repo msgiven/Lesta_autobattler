@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0f7f92c549ae5459b9df0f79ba4c8e, type: 3}
   m_Name: Goblin
   m_EditorClassIdentifier: 
-  enName: 
+  enName: Goblin
+  rusName: "\u0413\u043E\u0431\u043B\u0438\u043D"
   animator: {fileID: 22100000, guid: ad62d9a7cbc5969459a53a52c05fe130, type: 2}
   health: 5
   weaponDamage: 2
@@ -20,3 +21,5 @@ MonoBehaviour:
   agility: 1
   stamina: 1
   weapon: {fileID: 11400000, guid: ab0d92894ef546e4b9e7eb7453862ffb, type: 2}
+  feature: "\u043D\u0435\u0442"
+  sprite: {fileID: -7008412969330441016, guid: 8fedc11b3a315024594241597300a2d4, type: 3}

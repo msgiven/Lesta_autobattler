@@ -6,23 +6,25 @@ public class BarbarianFeature : IClassFeature
 
     public void OnLevelUp(Player player, Enemy enemy, int level)
     {
-        if (level == 1)
+        switch (level)
         {
-            if (player.moveAmount > 3)
-            {
-                player.IncreasDamage(2);
-            }
-            else
-            {
-                player.IncreasDamage(-1);
-            }
-        }
-        else if (level == 2)
-        {
-            player.IncreasDefense(player.stamina);
-        }
-        else if (level == 3) {
-            player.IncreasStamina(1);
+            case 1:
+                if (GameManager.Instance.playerMovementAmount < 3)
+                {
+                    player.ChangeDamage(2);
+                }
+                else
+                {
+                    player.ChangeDamage(-1);
+                }
+                break;
+            case 2:
+                player.ChangeDefense(player.stamina);
+                break;
+            case 3:
+                player.ChangeStamina(1);
+                player.ChangeDefense(player.stamina);
+                break;
         }
     }
 }

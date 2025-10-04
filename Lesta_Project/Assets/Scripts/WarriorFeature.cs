@@ -8,16 +8,23 @@ public class WarriorFeature : IClassFeature
     {
         switch (level) {
             case 1:
-                player.IncreaseWeaponDamage(player.initialWeaponDamage);
+                if(GameManager.Instance.playerMovementAmount == 0)
+                {
+                    player.ChangeWeaponDamage(player.initialWeaponDamage);
+                }
+                else
+                {
+                    player.ChangeWeaponDamage(0);
+                }
                 break;
             case 2:
-                if (player.damage > enemy.strength)
+                if (player.damage > enemy.damage)
                 {
-                    player.IncreasDefense(3);
+                    player.ChangeDefense(3);
                 }
                 break;
             case 3:
-                player.IncreasDamage(1);
+                player.ChangeDamage(1);
                 break;
         }
     }

@@ -25,7 +25,7 @@ public class GrabWeaponUI : MonoBehaviour
 
     private void Instance_OnGrabEnemyWeapon(object sender, GameManager.OnGrabEnemyWeaponEvent e)
     {
-        weponCharacteristic.text = e.weaponSO.name + "\n" + "Урон: " + e.weaponSO.damage.ToString() + "\n" + "Тип урона: " + e.weaponSO.type;
+        weponCharacteristic.text = e.weaponSO.weaponName + "\n" + "Урон: " + e.weaponSO.damage.ToString() + "\n" + "Тип урона: " + e.weaponSO.rusType;
         weaponImage.sprite = e.weaponSO.sprite;
         yesButton.onClick.RemoveAllListeners();
         noButton.onClick.RemoveAllListeners();

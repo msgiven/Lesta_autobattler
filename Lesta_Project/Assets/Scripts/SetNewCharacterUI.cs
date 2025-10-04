@@ -26,9 +26,6 @@ public class SetNewCharacterUI : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-
-
-
         warriorButton.onClick.AddListener(() => PlayClick(warrior, warriorSO, new WarriorFeature()));
         barbarianButton.onClick.AddListener(() => PlayClick(barbarian, barbarianSO, new BarbarianFeature()));
         banditButton.onClick.AddListener(() => PlayClick(bandit, banditSO, new BanditFeature()));

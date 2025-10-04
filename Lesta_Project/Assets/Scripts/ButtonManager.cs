@@ -38,7 +38,6 @@ public class ButtonManager : MonoBehaviour
         selectedAnimator = animatorType;
         selectedCharacterSO = characterTypeSO;
         SceneManager.LoadScene("SampleScene");
-
     }
 
 

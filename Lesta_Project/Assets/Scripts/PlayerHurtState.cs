@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerHurtState : PlayerState
 {
     private float timer;
-    private float hurtDuration = 0.2f; // длительность анимации в секундах
+    private float hurtDuration = 0.2f;
 
     public PlayerHurtState(Player player, StateMachine stateMachine, string animBoolName)
         : base(player, stateMachine, animBoolName) { }
